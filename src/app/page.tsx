@@ -2,6 +2,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import GlobalBackground from "@/components/GlobalBackground";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import FormatHighlight from "@/components/FormatHighlight";
 import OverviewSection from "@/components/OverviewSection";
 import TaxiScrollytelling from "@/components/TaxiScrollytelling";
 import InsightPanel from "@/components/InsightPanel";
@@ -31,6 +32,7 @@ export default function Home() {
         <GlobalBackground />
         <Navbar />
         <Hero />
+        <FormatHighlight />
         <OverviewSection />
         <TaxiScrollytelling />
         <InsightPanel {...eligibilityPanel} decorated compact />

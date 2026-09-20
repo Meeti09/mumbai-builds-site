@@ -180,7 +180,7 @@ export default function TracksSection() {
                         )}
                         <span
                           className={`rounded-lg border px-3 py-1.5 leading-snug ${
-                            i === 2
+                            i === format.spotlight.steps.length - 1
                               ? "border-cyan-300/50 bg-cyan-400/15 font-semibold text-cyan-100"
                               : "border-white/10 bg-white/5 text-gray-300"
                           }`}
@@ -230,6 +230,17 @@ export default function TracksSection() {
                       )}
                       <p className="text-gray-300 text-sm leading-relaxed">
                         {round.body}
+                      </p>
+                      {/* Stated per round: Round 2 is not free, so the fee can
+                          never travel without the round it belongs to. */}
+                      <p
+                        className={`mt-3 text-xs sm:text-sm font-semibold ${
+                          round.accent === "green"
+                            ? "text-green-300"
+                            : "text-blue-300"
+                        }`}
+                      >
+                        {round.fee}
                       </p>
                     </div>
                   </div>

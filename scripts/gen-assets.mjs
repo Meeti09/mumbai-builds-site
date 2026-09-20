@@ -222,9 +222,16 @@ write(
     <path d="M176 296h88l-10-22h-68z" fill="url(#peb)" fill-opacity=".35" stroke="url(#peb)" stroke-width="7" stroke-linejoin="round"/>
     <rect x="160" y="296" width="120" height="20" rx="10" fill="url(#peb)"/>
 
-    <!-- rupee on the cup -->
-    <g stroke="#0b0d11" stroke-width="10" stroke-linecap="round" fill="none" opacity=".85">
-      <path d="M196 124h48M196 146h48M232 124c16 0 22 22 0 22h-14l30 34"/>
+    <!-- Rupee sign on the cup. Drawn as strokes rather than <text> so it can
+         never fall back to a tofu box on a machine whose UI font lacks U+20B9.
+         The construction is the real glyph: two full-width horizontal bars,
+         an R-style bowl hanging off the lower bar, and a diagonal leg —
+         centred on the cup at (220, 164). -->
+    <g stroke="#0b0d11" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".85">
+      <path d="M192 120h56"/>
+      <path d="M192 144h56"/>
+      <path d="M228 144c18 0 22 32-6 32h-30"/>
+      <path d="M210 176l40 32"/>
     </g>
 
     <!-- circuit sparks -->
@@ -243,85 +250,9 @@ write(
   </svg>`
 );
 
-/* Square thumbnails for the two Prize Pool cards ("Beyond the Cash" and
-   "On the Record"). Rendered object-cover inside a rounded tile. */
-
-const prizeCard = (id, a, b, glyph) => `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440" fill="none" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="${id}bg" x1="0" y1="0" x2="440" y2="440" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#050a12"/><stop offset=".45" stop-color="#0a1626"/><stop offset="1" stop-color="#06101c"/>
-    </linearGradient>
-    <linearGradient id="${id}s" x1="40" y1="40" x2="400" y2="400" gradientUnits="userSpaceOnUse">
-      <stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/>
-    </linearGradient>
-    <radialGradient id="${id}v" cx="50%" cy="46%" r="72%">
-      <stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/>
-    </radialGradient>
-    <filter id="${id}f" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="46"/></filter>
-    <pattern id="${id}p" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0v28" stroke="${a}" stroke-opacity=".15" stroke-width="1" fill="none"/>
-    </pattern>
-  </defs>
-  <rect width="440" height="440" fill="url(#${id}bg)"/>
-  <g filter="url(#${id}f)" opacity=".8">
-    <circle cx="120" cy="110" r="130" fill="${a}"/>
-    <circle cx="340" cy="330" r="140" fill="${b}"/>
-  </g>
-  <rect width="440" height="440" fill="url(#${id}p)"/>
-  <g opacity=".95">${glyph}</g>
-  <rect width="440" height="440" fill="url(#${id}v)"/>
-</svg>`;
-
-// Beyond the Cash — mentorship: a mentor node feeding a team constellation.
-write(
-  "prize-beyond.svg",
-  prizeCard(
-    "pb",
-    "#38bdf8",
-    "#6366f1",
-    `<g stroke="url(#pbs)" stroke-width="3" stroke-opacity=".7" fill="none">
-      <path d="M220 150v70M220 220l-84 62M220 220l84 62M136 282h168"/>
-    </g>
-    <g stroke="url(#pbs)" stroke-width="4" fill="none">
-      <circle cx="220" cy="126" r="34"/>
-      <circle cx="136" cy="308" r="26"/><circle cx="220" cy="324" r="26"/><circle cx="304" cy="308" r="26"/>
-    </g>
-    <g fill="url(#pbs)" fill-opacity=".22">
-      <circle cx="220" cy="126" r="34"/><circle cx="136" cy="308" r="26"/><circle cx="220" cy="324" r="26"/><circle cx="304" cy="308" r="26"/>
-    </g>
-    <path d="M196 126l16 16 34-34" stroke="#e8f6ff" stroke-opacity=".9" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <g stroke="#e8f6ff" stroke-opacity=".5" stroke-width="2.5" fill="none" stroke-linecap="round">
-      <path d="M60 92h58M60 116h86M352 372h28M306 372h28"/>
-    </g>`
-  )
-);
-
-// On the Record — recognition: a broadcast spotlight over a featured card.
-write(
-  "prize-record.svg",
-  prizeCard(
-    "pr",
-    "#22d3ee",
-    "#a855f7",
-    `<g stroke="url(#prs)" stroke-width="4" fill="none" stroke-linecap="round">
-      <circle cx="220" cy="132" r="30"/>
-      <path d="M170 106a68 68 0 0 1 100 0M146 82a102 102 0 0 1 148 0"/>
-    </g>
-    <g fill="url(#prs)" fill-opacity=".25"><circle cx="220" cy="132" r="30"/></g>
-    <path d="M132 208h176v148H132z" fill="url(#prs)" fill-opacity=".12" stroke="url(#prs)" stroke-width="4" stroke-linejoin="round"/>
-    <g stroke="#e8f6ff" stroke-opacity=".75" stroke-width="6" fill="none" stroke-linecap="round">
-      <path d="M164 254h112M164 288h84M164 322h60"/>
-    </g>
-    <path d="M220 162v46" stroke="url(#prs)" stroke-width="3" stroke-opacity=".7"/>
-    <g fill="url(#prs)">
-      <circle cx="70" cy="200" r="6"/><circle cx="370" cy="200" r="6"/><circle cx="70" cy="356" r="6"/><circle cx="370" cy="356" r="6"/>
-    </g>
-    <g stroke="url(#prs)" stroke-width="2.5" stroke-opacity=".5" fill="none">
-      <path d="M70 200h46M324 200h46M70 356h46M324 356h46"/>
-    </g>`
-  )
-);
+/* The two Prize Pool card thumbnails ("Beyond the Cash" and "On the
+   Record") are now supplied artwork under public/art/assets/, so there is
+   nothing to generate for them here. */
 
 /* ------------------------------------------------------------------- train */
 

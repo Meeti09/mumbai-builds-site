@@ -28,6 +28,21 @@ export const isExternalRegistration = /^https?:\/\//.test(registerHref);
 /** Single source of truth for the headline prize figure. */
 export const PRIZE_POOL = "₹50,000 to ₹1,00,000";
 
+/**
+ * Entry fee — single source of truth.
+ *
+ * Round 1 is free. Round 2 carries a fee for the teams that get shortlisted,
+ * and ⚠️ THE AMOUNT HAS NOT BEEN DECIDED YET. Nothing on the site may state a
+ * Round 2 figure until one is supplied; every fee string below is deliberately
+ * qualified so no generic "Entry Fee: Free" can be read as covering Round 2.
+ */
+export const ENTRY_FEE = {
+  round1: "Free",
+  round2: "Applicable for selected teams",
+  round2Note:
+    "Teams selected for Round 2 will be charged an entry fee. The amount is yet to be announced.",
+};
+
 export const site = {
   name: "Mumbai Builds",
   tagline: "Build What Matters",
@@ -57,7 +72,60 @@ export const hero = {
   blurb: site.description,
   primaryCta: { label: "Register Now", href: site.registerHref },
   secondaryCta: { label: "Round 1 Brief", href: site.briefHref },
-  note: "Note: problem statements drop the previous night, kicking off a 36-hour hybrid sprint featuring an intensive 8-hour offline hackathon in Mumbai.",
+  note: "Note: problem statements drop the previous night, kicking off a 36-hour hybrid hackathon featuring an intensive 8-hour offline hackathon in Mumbai. Round 1 is free to enter.",
+};
+
+/* ------------------------------------------- 36-hour format (above fold) */
+
+/**
+ * Rendered by `FormatHighlight` immediately under the hero so the structure is
+ * one of the first things a participant reads.
+ *
+ * ⚠️ The 36 hours are the OVERALL HYBRID challenge; the 8-hour offline
+ * hackathon is the in-person block *inside* that window. Never phrase this as
+ * a "36-hour offline hackathon".
+ */
+export const hackathonFormat = {
+  id: "format",
+  eyebrow: "Read this first",
+  heading: "36-Hour Hybrid Hackathon",
+  blurb:
+    "Thirty-six hours is the overall hybrid challenge. Inside that window sits one intensive 8-hour offline hackathon in Mumbai — the rest of the time you build wherever you are.",
+  flowLabel: "The 36 hours are structured as follows",
+  flow: [
+    {
+      step: "01",
+      title: "Previous Night",
+      body: "Problem statements (PS) are released online.",
+    },
+    {
+      step: "02",
+      title: "PS Released",
+      body: "Participants begin working on their solutions straight away.",
+    },
+    {
+      step: "03",
+      title: "36-Hour Hybrid Challenge",
+      body: "The full sprint window — build remotely, iterate, and keep shipping.",
+      emphasis: true,
+    },
+    {
+      step: "04",
+      title: "8-Hour Offline Hackathon",
+      body: "The intensive in-person block in Mumbai that closes out the sprint.",
+      emphasis: true,
+    },
+  ],
+  clarifier:
+    "This is not a 36-hour offline hackathon. 36 hours = the overall hybrid challenge · 8 hours = the offline hackathon component inside it.",
+  fee: {
+    label: "Entry Fee",
+    rounds: [
+      { tag: "Round 1", value: ENTRY_FEE.round1 },
+      { tag: "Round 2", value: ENTRY_FEE.round2 },
+    ],
+    note: ENTRY_FEE.round2Note,
+  },
 };
 
 export const heroCode = `import { Problem, Team } from "@mumbaibuilds/core";
@@ -101,7 +169,7 @@ export const eligibilityPanel = {
   badge: "Who Can Build",
   heading: "Eligibility",
   blurb:
-    "Mumbai Builds is open to undergraduate students across the region. Bring a team, bring a laptop, and bring something you actually want to fix.",
+    "Mumbai Builds is open to undergraduate students across the region. Bring a team, bring a laptop, and bring something you actually want to fix. Round 1 is free to enter; teams selected for Round 2 are charged an entry fee, announced with the shortlist.",
   cta: { label: "Read the rulebook", href: "#faq" },
   art: { src: "/art/assets/eligibility.png", alt: "Neon graduation cap representing student eligibility" },
   artWidthClass: "max-w-[320px] sm:max-w-[400px] md:max-w-[440px]",
@@ -109,7 +177,13 @@ export const eligibilityPanel = {
     { value: "UG", label: "Students Only" },
     { value: "4", label: "Team Size" },
     { value: "2", label: "Rounds" },
-    { value: "₹0", label: "Entry Fee" },
+    // Round-1-only on purpose: Round 2 carries a fee whose amount is still TBD,
+    // so an unqualified "Entry Fee: Free" would be wrong here.
+    {
+      value: ENTRY_FEE.round1,
+      label: "Round 1 Entry Fee",
+      valueClass: "text-2xl sm:text-3xl md:text-4xl leading-tight",
+    },
   ] satisfies StatCard[],
   cards: [
     {
@@ -117,14 +191,14 @@ export const eligibilityPanel = {
       body: "Teams may mix students from different colleges. Find the right four people, not the four people who happen to sit near you.",
       pill: "Inter-college allowed",
       tone: "blue" as const,
-      art: "/art/gallery-05.svg",
+      art: "/art/assets/inter-college-teams.webp",
     },
     {
       title: "Where You Study",
       body: "Open to undergraduate students enrolled in Mumbai, Thane, Palghar and Raigad. One valid college ID per participant at check-in.",
       pill: "Mumbai · Thane · Palghar · Raigad",
       tone: "cyan" as const,
-      art: "/art/gallery-02.svg",
+      art: "/art/assets/where-you-study.webp",
     },
   ],
 };
@@ -157,14 +231,14 @@ export const prizePanel = {
       body: "Finalists get mentor feedback on record, an introduction to the partner network, and a project worth putting at the top of a résumé.",
       pill: "Mentorship & introductions",
       tone: "blue" as const,
-      art: "/art/prize-beyond.svg",
+      art: "/art/assets/beyond-the-cash.webp",
     },
     {
       title: "On the Record",
       body: "Winning teams and standout projects are featured across Mumbai Builds channels and shared with partner engineering teams.",
       pill: "Featured across our channels",
       tone: "cyan" as const,
-      art: "/art/prize-record.svg",
+      art: "/art/assets/on-the-record.webp",
     },
   ],
 };
@@ -199,7 +273,7 @@ export const timeline = {
     {
       title: "Final Problem Statement Release",
       date: "6 February 2027",
-      description: "Released the night before — the 36-hour sprint begins",
+      description: "Released the night before — the 36-hour hybrid sprint begins",
       stationMarathi: "अंतिम समस्या विधान",
       station: "Final Statement",
     },
@@ -207,7 +281,7 @@ export const timeline = {
       title: "Grand Finale",
       date: "7 February 2027",
       time: "8:00 AM – 6:00 PM",
-      description: "36-hour hybrid sprint concludes in Mumbai",
+      description: "8-hour offline hackathon closes the 36-hour hybrid sprint",
       stationMarathi: "भव्य अंतिम फेरी, मुंबई",
       station: "Grand Finale, Mumbai",
     },
@@ -224,7 +298,7 @@ export const tracks = {
       tab: "AI, Emerging Tech & Digital Innovation",
       title: "AI, Emerging Tech & Digital Innovation",
       badge: "All Levels",
-      body: "Applied AI, generative AI, intelligent systems, automation and the emerging stack around them. Build agents, copilots, computer vision, data-driven tooling or any digital product where new technology does the heavy lifting — and show it working, not just demoing.",
+      body: "Applied artificial intelligence, generative AI and machine learning, intelligent systems and automation, and the emerging stack built around them. Design agents, copilots, computer-vision pipelines, data-driven platforms or any digital product where the technology carries real weight. Submissions are assessed on engineering rigour, scalability and measurable impact on a real-world problem — a working system, not a demo reel.",
       art: "/art/track-urban.svg",
       accent: "56,189,248",
     },
@@ -253,39 +327,42 @@ export const format = {
   heading: "Competition Format",
   eyebrow: "Two Rounds",
   intro:
-    "Mumbai Builds runs in two rounds. Round 1 filters on thinking; Round 2 filters on shipping.",
+    "Mumbai Builds runs in two rounds. Round 1 filters on thinking and is free to enter; Round 2 filters on shipping and carries an entry fee for the teams that are selected.",
   /** Format banner — the 8-hour offline block is the headline detail. */
   spotlight: {
     label: "8-Hour Offline Hackathon",
-    title: "36-Hour Hybrid Sprint",
+    title: "36-Hour Hybrid Hackathon",
     steps: [
       "Problem statements released the previous night",
-      "36-hour hybrid challenge begins",
+      "Participants start working on their solutions",
+      "36-hour hybrid challenge runs",
       "8-hour offline hackathon in Mumbai",
     ],
-    note: "The 36 hours are the overall hybrid challenge. The 8-hour offline hackathon is the in-person block inside it.",
+    note: "The 36 hours are the overall hybrid challenge. The 8-hour offline hackathon is the in-person block inside it — this is not a 36-hour offline hackathon.",
   },
   rounds: [
     {
       tag: "Round 1",
       title: "Online Qualification",
-      body: "Pick a problem statement, submit your approach and a working proof of concept entirely online. No travel, no cost — just a clear plan and evidence you can build it.",
+      body: "Pick a problem statement, submit your approach and a working proof of concept entirely online. No travel and no entry fee — just a clear plan and evidence you can build it.",
       accent: "green" as const,
       icon: "01",
+      fee: `Entry Fee: ${ENTRY_FEE.round1}`,
     },
     {
       tag: "Round 2",
-      title: "36-Hour Hybrid Sprint",
-      body: "Problem statements drop the previous night, kicking off a 36-hour hybrid sprint featuring an intensive 8-hour offline hackathon. Shortlisted teams work through the hybrid window and finish in person at the Grand Finale in Mumbai.",
+      title: "36-Hour Hybrid Hackathon",
+      body: "Problem statements drop the previous night, kicking off a 36-hour hybrid challenge featuring an intensive 8-hour offline hackathon. Shortlisted teams work through the hybrid window and finish in person at the Grand Finale in Mumbai.",
       accent: "blue" as const,
       icon: "02",
       badge: "8-Hour Offline Hackathon",
+      fee: `Entry Fee: ${ENTRY_FEE.round2}`,
     },
   ],
   highlight: {
     title: `One Grand Finale — ${PRIZE_POOL} on the table`,
     body: "The sprint closes with live presentations and evaluation on 7 February 2027.",
-    footnote: "(Round 1 is fully online — only finalists travel.)",
+    footnote: `(Round 1 is fully online and free — only finalists travel. ${ENTRY_FEE.round2Note})`,
   },
   cta: { label: "View Round 1 Brief", href: site.briefHref },
   note: "Tracks: AI, Emerging Tech & Digital Innovation · Tech for Good & Social Impact · Sponsor Track — full statements publish 11 October 2026.",
@@ -376,7 +453,7 @@ export const mentors = {
 
 export const jury = {
   heading: "Meet Our Jury",
-  blurb: "Evaluating what teams actually shipped across the 36-hour sprint",
+  blurb: "Evaluating what teams actually shipped across the 36-hour hybrid sprint",
   role: "Jury",
   people: [
     { name: "Product & Design", detail: "To be announced" },
@@ -494,7 +571,11 @@ export const organizers: { heading: string; groups: { title: string; people: Per
           art: "/art/avatar-04.svg",
         },
         {
-          name: "Surabhi",
+          // ⚠️ EMAIL NOT SUPPLIED YET — every other core organiser carries an
+          // `email` and the card renders a contact chip for it automatically.
+          // Add `email: "<surabhi's address>"` here once it is provided; do not
+          // guess one.
+          name: "Surabhi Chaubal",
           role: "Organizer",
           art: "/art/avatar-06.svg",
         },
@@ -509,7 +590,7 @@ export const faqs = [
   {
     question: "What is Mumbai Builds?",
     answer:
-      "Mumbai Builds is a Mumbai-wide student innovation platform that connects promising builders with industry, technology, mentors, and real-world problems. It runs as a two-round hackathon: an online qualification round, then a 36-hour hybrid sprint — problem statements drop the previous night, and the sprint features an intensive 8-hour offline hackathon that concludes at the Grand Finale in Mumbai.",
+      "Mumbai Builds is a Mumbai-wide student innovation platform that connects promising builders with industry, technology, mentors, and real-world problems. It runs as a two-round hackathon: an online qualification round, then a 36-hour hybrid hackathon — problem statements drop the previous night, and the sprint features an intensive 8-hour offline hackathon that concludes at the Grand Finale in Mumbai.",
   },
   {
     question: "Who can participate?",
@@ -523,7 +604,7 @@ export const faqs = [
   },
   {
     question: "Is there a registration fee?",
-    answer: "No. Registration is completely free, but registration is mandatory for every participant.",
+    answer: `Round 1 — Entry Fee: ${ENTRY_FEE.round1}. Registering and competing in the online qualification round costs nothing, but registration is mandatory for every participant. Round 2 — Entry Fee: ${ENTRY_FEE.round2}. ${ENTRY_FEE.round2Note}`,
   },
   {
     question: "What is the event timeline?",
@@ -533,12 +614,12 @@ export const faqs = [
   {
     question: "What is the competition format?",
     answer:
-      "Round 1 is an online qualification round — you pick a problem statement and submit your approach and proof of concept remotely. Round 2 is a 36-hour hybrid sprint for shortlisted teams: problem statements are released the previous night, teams work through the hybrid window, and the sprint includes an intensive 8-hour offline hackathon that concludes in person at the Grand Finale.",
+      `Round 1 is an online qualification round — you pick a problem statement and submit your approach and proof of concept remotely, with no entry fee. Round 2 is a 36-hour hybrid hackathon for shortlisted teams: problem statements are released the previous night, teams work through the hybrid window, and the sprint includes an intensive 8-hour offline hackathon that concludes in person at the Grand Finale. ${ENTRY_FEE.round2Note}`,
   },
   {
     question: "How long is the hackathon, and how much of it is offline?",
     answer:
-      "The challenge runs for 36 hours overall. Problem statements are released online the previous night, teams start building straight away, and an intensive 8-hour offline hackathon in Mumbai forms the in-person component inside that 36-hour window. The 36 hours are the full hybrid sprint — only the 8-hour block is on site.",
+      "The challenge runs for 36 hours overall and is hybrid, not offline. Problem statements are released online the previous night, teams start building straight away, and an intensive 8-hour offline hackathon in Mumbai forms the in-person component inside that 36-hour window. The 36 hours are the full hybrid challenge — only the 8-hour block is on site.",
   },
   {
     question: "What tracks can I build for?",
@@ -578,7 +659,7 @@ export const faqs = [
   {
     question: "Is travel or accommodation covered?",
     answer:
-      "Travel and accommodation are not reimbursed. Round 1 is fully online, so only finalists need to travel. Lunch is provided on the day of the Grand Finale.",
+      "Travel and accommodation are not reimbursed. Round 1 is fully online and free to enter, so only finalists need to travel. Lunch is provided on the day of the Grand Finale.",
   },
 ];
 
@@ -621,16 +702,24 @@ export const footer = {
     {
       title: "Reach the Organisers",
       blurb: "Questions, partnerships and press",
+      /**
+       * The two columns are read as name → number pairs by row, so an entry
+       * added to one column needs its counterpart at the same index in the
+       * other. This desk is separate from the Mumbai Builds Core grid above —
+       * being listed here does not imply anything about the other sections.
+       */
       links: [
         [
           { label: "Piyush Gandhi", href: "mailto:gandhipiyush07@gmail.com" },
           { label: "Ashish Bansode", href: "mailto:ashishrsb@gmail.com" },
           { label: "Tanishq Deshpande", href: "mailto:tanishqdeshpande123@gmail.com" },
+          { label: "Meeti Doshi", href: "mailto:meetidoshi09@gmail.com" },
         ],
         [
           { label: "+91 9423194031", href: "tel:+919423194031" },
           { label: "+91 9969887121", href: "tel:+919969887121" },
           { label: "+91 8104626783", href: "tel:+918104626783" },
+          { label: "+91 9136770139", href: "tel:+919136770139" },
         ],
       ],
     },

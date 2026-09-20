@@ -12,9 +12,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.mumbaibuilds.tech"),
   title: "Mumbai Builds — Build What Matters",
   description: DESCRIPTION,
-  // The browser-tab icon and the iOS home-screen icon come from the Mumbai
-  // Builds logo at src/app/icon.png and src/app/apple-icon.png — the App
-  // Router file convention emits the <link rel="icon"> tags automatically.
+  // The browser-tab icon and the iOS home-screen icon are src/app/icon.png
+  // (512x512) and src/app/apple-icon.png (180x180), both resized from
+  // public/art/assets/mumbai_builds_tab_logo.jpg — the App Router file
+  // convention emits the <link rel="icon"> / apple-touch-icon tags itself, so
+  // no `icons` key belongs here.
   openGraph: {
     title: "Mumbai Builds — Build What Matters",
     description: DESCRIPTION,

@@ -36,6 +36,7 @@ src/
     GlobalBackground.tsx page-wide aurora wash + film grain
     Navbar.tsx           glass nav, scroll-progress bar, mobile sheet
     Hero.tsx             headline, lockup, CTAs
+    FormatHighlight.tsx  36-hour hybrid format + entry fee band, under the hero
     CodeTerminal.tsx     typing code window (30ms/char, token colouring)
     OverviewSection.tsx  "in collaboration with" banner
     InsightPanel.tsx     reusable panel (Eligibility, Prize Pool)
@@ -80,13 +81,26 @@ you have final approved FAQ copy, replace the `faqs` array.
 - `landmark-mumbai.svg`, `landmark-region.svg` — overview skylines
 - `train.svg` — the timeline train
 - `track-*.svg` — one artwork per track
-- `prize-emblem.svg`, `prize-beyond.svg`, `prize-record.svg` — Prize Pool panel
+- `prize-emblem.svg` — the Prize Pool trophy (the ₹ is drawn as stroke paths,
+  not `<text>`, so it cannot fall back to a tofu box)
 - `avatar-01..12.svg` — mentor / jury / organiser placeholders
 - `gallery-01..12.svg` — marquee tiles
 - `partner-slot.svg`, `community.svg`
 
 Replace any file in `public/art/` with a real image (keeping the filename and
 roughly the aspect ratio) and the layout holds.
+
+Supplied (non-generated) artwork lives in `public/art/assets/`. The four
+insight-panel card thumbnails — `where-you-study.webp`,
+`inter-college-teams.webp`, `beyond-the-cash.webp`, `on-the-record.webp` — are
+rendered `object-contain` inside a square tile, so a 4:3 source is letterboxed
+rather than cropped.
+
+**Browser tab icon:** `public/art/assets/mumbai_builds_tab_logo.jpg` is the
+source. `src/app/icon.png` (512×512) and `src/app/apple-icon.png` (180×180) are
+resized from it; Next's App Router file convention emits the `<link rel="icon">`
+and `<link rel="apple-touch-icon">` tags. Re-run the resize after swapping the
+source — there is no `favicon.ico` in the tree, on purpose.
 
 ## Accessibility & motion
 

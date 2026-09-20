@@ -321,11 +321,16 @@ export default function InsightPanel({
                   card.tone === "blue" ? "from-blue-500/10" : "from-cyan-500/10"
                 } to-transparent z-0`}
               />
+              {/* object-contain, not cover: the card artwork is supplied as
+                  framed illustrations (some 4:3, some square) and cropping
+                  them to the square tile clips the frame. The art is matted on
+                  near-black, so the letterboxing reads as part of the tile. */}
               <img
                 src={card.art}
                 alt=""
                 aria-hidden
-                className="relative z-10 object-cover w-full h-full group-hover:scale-110 transition-transform duration-500"
+                loading="lazy"
+                className="relative z-10 object-contain w-full h-full group-hover:scale-110 transition-transform duration-500"
               />
             </div>
             <div className={`flex-1 ${compact ? "space-y-2" : "space-y-3"}`}>
