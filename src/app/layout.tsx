@@ -2,15 +2,33 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./gn-03.css";
 
+const DESCRIPTION =
+  "A Mumbai-wide student innovation platform connecting promising builders with industry, technology, mentors, and real-world problems.";
+
+/** Shared across the favicon, the app icon and the social card. */
+const LOGO = "/art/assets/mumbai_builds_logo.png";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.mumbaibuilds.tech"),
   title: "Mumbai Builds — Build What Matters",
-  description:
-    "A Mumbai-wide student innovation platform connecting promising builders with industry, technology, mentors, and real-world problems.",
+  description: DESCRIPTION,
+  // The browser-tab icon and the iOS home-screen icon come from the Mumbai
+  // Builds logo at src/app/icon.png and src/app/apple-icon.png — the App
+  // Router file convention emits the <link rel="icon"> tags automatically.
   openGraph: {
     title: "Mumbai Builds — Build What Matters",
-    description:
-      "A Mumbai-wide student innovation platform connecting promising builders with industry, technology, mentors, and real-world problems.",
+    description: DESCRIPTION,
     type: "website",
+    siteName: "Mumbai Builds",
+    images: [
+      { url: LOGO, width: 493, height: 506, alt: "Mumbai Builds" },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Mumbai Builds — Build What Matters",
+    description: DESCRIPTION,
+    images: [LOGO],
   },
 };
 

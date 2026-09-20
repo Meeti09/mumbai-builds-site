@@ -192,9 +192,11 @@ export default function TimelineSection() {
                             }
                           />
 
+                          {/* English station name leads; the Marathi name sits
+                              underneath in the highlighted plate. */}
                           <div className="text-center mb-3 sm:mb-4 pb-2 sm:pb-3 border-b-2 border-cyan-500/30">
                             <h4
-                              className={`text-base sm:text-xl md:text-2xl lg:text-3xl font-bold mb-1 transition-colors duration-500 ${
+                              className={`text-base sm:text-xl md:text-2xl lg:text-3xl font-bold mb-1.5 transition-colors duration-500 ${
                                 isActive ? "text-cyan-300" : "text-slate-300"
                               }`}
                               style={
@@ -203,14 +205,17 @@ export default function TimelineSection() {
                                   : undefined
                               }
                             >
-                              {stop.stationMarathi}
+                              {stop.station}
                             </h4>
                             <h5
-                              className={`text-[10px] sm:text-xs md:text-sm lg:text-base font-semibold tracking-[0.15em] sm:tracking-[0.25em] transition-colors duration-500 ${
-                                isActive ? "text-blue-300" : "text-slate-400"
+                              className={`inline-block rounded-full border px-3 py-0.5 text-[11px] sm:text-sm md:text-base font-semibold tracking-[0.05em] transition-colors duration-500 ${
+                                isActive
+                                  ? "border-cyan-400/40 bg-cyan-500/10 text-cyan-200"
+                                  : "border-slate-600/40 bg-white/[0.03] text-slate-400"
                               }`}
+                              lang="mr"
                             >
-                              {stop.station}
+                              {stop.stationMarathi}
                             </h5>
                           </div>
 
@@ -273,21 +278,6 @@ export default function TimelineSection() {
 
                     <div className="flex-1 hidden md:block" />
                   </div>
-
-                  {stop.daysToNext > 0 && (
-                    <div
-                      className="flex absolute left-1/2 -translate-x-1/2 justify-center items-center z-[15] pointer-events-none"
-                      style={{ top: "calc(100% + 1.5rem)" }}
-                    >
-                      <div className="flex items-center gap-1 sm:gap-2 opacity-50">
-                        <div className="w-4 sm:w-6 md:w-8 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
-                        <span className="text-xs sm:text-sm md:text-lg lg:text-xl font-bold font-mono text-cyan-400/90 tracking-wider drop-shadow">
-                          {stop.daysToNext} {stop.daysToNext === 1 ? "Day" : "Days"}
-                        </span>
-                        <div className="w-4 sm:w-6 md:w-8 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
-                      </div>
-                    </div>
-                  )}
                 </div>
               );
             })}

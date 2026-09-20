@@ -36,7 +36,8 @@ export type InsightPanelProps = {
   cta: { label: string; href: string };
   art: { src: string; alt: string };
   artWidthClass: string;
-  stats: { value: string; label: string }[];
+  /** `valueClass` overrides the default number type scale for long values. */
+  stats: { value: string; label: string; valueClass?: string }[];
   cards: {
     title: string;
     body: string;
@@ -85,8 +86,11 @@ function EligibilityArtwork({ artColRef }: { artColRef: React.RefObject<HTMLDivE
 
 // Standard artwork for other panels
 function StandardArtwork({ art, artWidthClass, artColRef, glowFn }: { art: { src: string; alt: string }; artWidthClass: string; artColRef: React.RefObject<HTMLDivElement | null>; glowFn: typeof glow }) {
+  // `h-full` matters: the artwork is centred with top-1/2 + -translate-y-1/2,
+  // so without a height to resolve against it floats above the column and gets
+  // clipped by the panel's overflow-hidden shell.
   return (
-    <div className="relative w-full max-w-xl">
+    <div className="relative w-full max-w-xl h-full">
       <div className="absolute left-1/4 top-1/3 w-48 h-48 bg-cyan-400/20 rounded-full blur-[100px]" />
       <div className="absolute right-1/4 bottom-1/3 w-40 h-40 bg-purple-500/15 rounded-full blur-[90px]" />
       <div className="landmark-item absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[92%] flex items-center justify-center" ref={artColRef}>
@@ -277,10 +281,11 @@ export default function InsightPanel({
               <div
                 className={`font-bold bg-gradient-to-r ${
                   NUMBER_GRADIENT[i % NUMBER_GRADIENT.length]
-                } bg-clip-text text-transparent mb-2 ${
-                  compact
+                } bg-clip-text text-transparent mb-2 break-words ${
+                  stat.valueClass ??
+                  (compact
                     ? "text-2xl sm:text-3xl md:text-4xl"
-                    : "text-3xl sm:text-4xl md:text-5xl"
+                    : "text-3xl sm:text-4xl md:text-5xl")
                 }`}
               >
                 {stat.value}

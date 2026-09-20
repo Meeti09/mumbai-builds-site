@@ -1,5 +1,5 @@
 import CodeTerminal from "./CodeTerminal";
-import { hero } from "@/content/site";
+import { hero, isExternalRegistration } from "@/content/site";
 
 const CTA_CLASS =
   "min-w-[140px] h-10 sm:h-11 md:h-12 px-4 sm:px-6 md:px-8 rounded-full hover:bg-[#1967d2] text-white font-medium text-sm sm:text-base md:text-lg transition-all shadow-[0_0_20px_rgba(26,115,232,0.25)] hover:shadow-[0_0_28px_rgba(26,115,232,0.35)] flex items-center justify-center";
@@ -42,6 +42,9 @@ export default function Hero() {
               href={hero.primaryCta.href}
               className={CTA_CLASS}
               style={{ backgroundColor: "#1a73e8" }}
+              {...(isExternalRegistration
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
             >
               {hero.primaryCta.label}
             </a>

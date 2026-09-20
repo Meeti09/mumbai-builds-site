@@ -3,12 +3,37 @@
  * presentational. Swap values in this file, not in the components.
  */
 
+/* ------------------------------------------------ registration (CONFIGURE) */
+
+/**
+ * ⚠️ CONFIGURATION PLACEHOLDER — REGISTRATION URL NOT SET YET.
+ *
+ * This repository does not contain a Devfolio / Unstop (or any other)
+ * registration link. Paste the live registration URL here — for example
+ * "https://mumbai-builds.devfolio.co" or "https://unstop.com/..." — and every
+ * "Register Now" CTA (hero + navbar) picks it up automatically. While this is
+ * an empty string the CTAs fall back to the in-page `#register` anchor, which
+ * is a no-op, exactly as before.
+ */
+export const REGISTRATION_URL = "";
+
+/** Resolved target for every "Register Now" CTA. */
+export const registerHref = REGISTRATION_URL || "#register";
+
+/** True once a real (off-site) registration platform has been configured. */
+export const isExternalRegistration = /^https?:\/\//.test(registerHref);
+
+/* ------------------------------------------------------------ event facts */
+
+/** Single source of truth for the headline prize figure. */
+export const PRIZE_POOL = "₹50,000 to ₹1,00,000";
+
 export const site = {
   name: "Mumbai Builds",
   tagline: "Build What Matters",
   description:
     "A Mumbai-wide student innovation platform connecting promising builders with industry, technology, mentors, and real-world problems.",
-  registerHref: "#register",
+  registerHref,
   briefHref: "#tracks",
   year: 2026,
 };
@@ -32,7 +57,7 @@ export const hero = {
   blurb: site.description,
   primaryCta: { label: "Register Now", href: site.registerHref },
   secondaryCta: { label: "Round 1 Brief", href: site.briefHref },
-  note: "Note: the Grand Finale is a single-day, in-person round in Mumbai.",
+  note: "Note: problem statements drop the previous night, kicking off a 36-hour hybrid sprint featuring an intensive 8-hour offline hackathon in Mumbai.",
 };
 
 export const heroCode = `import { Problem, Team } from "@mumbaibuilds/core";
@@ -40,9 +65,9 @@ export const heroCode = `import { Problem, Team } from "@mumbaibuilds/core";
 const team = new Team({ size: 4, city: "Mumbai" });
 
 const result = await team.build({
-  track: "Urban Innovation & Fintech",
+  track: "AI, Emerging Tech & Digital Innovation",
   round: 2,
-  hours: 24
+  hours: 36
 });
 
 console.log(result.ship());`;
@@ -58,13 +83,17 @@ export const overview = {
     "Mumbai Builds brings colleges, working engineers, and partner technology teams into one room so student builders ship against problems that people actually have.",
   landmarks: [
     { label: "Mumbai", src: "/art/landmark-mumbai.svg", alt: "Abstract Mumbai skyline artwork" },
-    { label: "MMR & Pune", src: "/art/landmark-region.svg", alt: "Abstract regional skyline artwork" },
+    { label: "MMR Region", src: "/art/landmark-region.svg", alt: "Abstract regional skyline artwork" },
   ],
 };
 
 /* ------------------------------------------------------- insight panels */
 
-export type StatCard = { value: string; label: string };
+/**
+ * `valueClass` overrides the default stat-number type scale — used where a
+ * value is long (e.g. the prize-pool range) and would otherwise overflow.
+ */
+export type StatCard = { value: string; label: string; valueClass?: string };
 export type SplitCard = { title: string; body: string; pill: string; tone: "blue" | "cyan" };
 
 export const eligibilityPanel = {
@@ -78,9 +107,9 @@ export const eligibilityPanel = {
   artWidthClass: "max-w-[320px] sm:max-w-[400px] md:max-w-[440px]",
   stats: [
     { value: "UG", label: "Students Only" },
-    { value: "18+", label: "Minimum Age" },
     { value: "4", label: "Team Size" },
-    { value: "4", label: "Eligible Regions" },
+    { value: "2", label: "Rounds" },
+    { value: "₹0", label: "Entry Fee" },
   ] satisfies StatCard[],
   cards: [
     {
@@ -92,8 +121,8 @@ export const eligibilityPanel = {
     },
     {
       title: "Where You Study",
-      body: "Open to undergraduate students enrolled in Mumbai, Thane, Pune and Raigad. One valid college ID per participant at check-in.",
-      pill: "Mumbai · Thane · Pune · Raigad",
+      body: "Open to undergraduate students enrolled in Mumbai, Thane, Palghar and Raigad. One valid college ID per participant at check-in.",
+      pill: "Mumbai · Thane · Palghar · Raigad",
       tone: "cyan" as const,
       art: "/art/gallery-02.svg",
     },
@@ -105,15 +134,22 @@ export const prizePanel = {
   badge: "Recognition",
   heading: "Prize Pool",
   blurb:
-    "₹50,000 across the top three teams at the Grand Finale, plus visibility with the partner and mentor network that judged you.",
+    "Build what matters, make an impact, and get recognized for it. Compete for exciting rewards while putting your solution in front of mentors, industry experts, and potential partners.",
   cta: { label: "See the tracks", href: "#tracks" },
-  art: { src: "/art/emblem-region.svg", alt: "Prize pool emblem" },
+  art: {
+    src: "/art/prize-emblem.svg",
+    alt: "Neon trophy emblem for the Mumbai Builds prize pool",
+  },
   artWidthClass: "max-w-[250px] sm:max-w-[300px] md:max-w-[340px] lg:max-w-[380px]",
   stats: [
-    { value: "₹50K", label: "Total Pool" },
-    { value: "₹30K", label: "1st Place" },
-    { value: "₹15K", label: "2nd Place" },
-    { value: "₹5K", label: "3rd Place" },
+    {
+      value: PRIZE_POOL,
+      label: "Total Prize Pool",
+      valueClass: "text-xl sm:text-2xl md:text-[1.75rem] leading-tight",
+    },
+    { value: "TBD", label: "1st Place" },
+    { value: "TBD", label: "2nd Place" },
+    { value: "TBD", label: "3rd Place" },
   ] satisfies StatCard[],
   cards: [
     {
@@ -121,14 +157,14 @@ export const prizePanel = {
       body: "Finalists get mentor feedback on record, an introduction to the partner network, and a project worth putting at the top of a résumé.",
       pill: "Mentorship & introductions",
       tone: "blue" as const,
-      art: "/art/gallery-04.svg",
+      art: "/art/prize-beyond.svg",
     },
     {
       title: "On the Record",
       body: "Winning teams and standout projects are featured across Mumbai Builds channels and shared with partner engineering teams.",
       pill: "Featured across our channels",
       tone: "cyan" as const,
-      art: "/art/gallery-06.svg",
+      art: "/art/prize-record.svg",
     },
   ],
 };
@@ -145,7 +181,6 @@ export const timeline = {
       description: "Form your team & register",
       stationMarathi: "नोंदणी सुरू",
       station: "Registrations Open",
-      daysToNext: 1,
     },
     {
       title: "Round 1 Problem Statements",
@@ -153,40 +188,28 @@ export const timeline = {
       description: "Statements go live online",
       stationMarathi: "समस्या विधाने जाहीर",
       station: "Problem Statements Live",
-      daysToNext: 93,
     },
     {
-      title: "Initial Registration Deadline",
+      title: "Registration Deadline",
       date: "12 January 2027",
-      description: "First window closes",
-      stationMarathi: "पहिली अंतिम मुदत",
-      station: "First Deadline",
-      daysToNext: 5,
-    },
-    {
-      title: "Extended Registration + Round 1 Submission",
-      date: "17 January 2027",
-      description: "Last call & submissions due",
-      stationMarathi: "वाढीव मुदत व सादरीकरण",
-      station: "Extension & Submission",
-      daysToNext: 20,
+      description: "Registrations & Round 1 submissions close",
+      stationMarathi: "नोंदणीची अंतिम मुदत",
+      station: "Registration Deadline",
     },
     {
       title: "Final Problem Statement Release",
       date: "6 February 2027",
-      description: "Finale statement revealed",
+      description: "Released the night before — the 36-hour sprint begins",
       stationMarathi: "अंतिम समस्या विधान",
       station: "Final Statement",
-      daysToNext: 1,
     },
     {
       title: "Grand Finale",
       date: "7 February 2027",
       time: "8:00 AM – 6:00 PM",
-      description: "24-hour sprint concludes in Mumbai",
+      description: "36-hour hybrid sprint concludes in Mumbai",
       stationMarathi: "भव्य अंतिम फेरी, मुंबई",
       station: "Grand Finale, Mumbai",
-      daysToNext: 0,
     },
   ],
 };
@@ -198,19 +221,19 @@ export const tracks = {
   items: [
     {
       index: "01",
-      tab: "Urban Innovation & Fintech",
-      title: "Urban Innovation & Fintech: the city as a product surface",
+      tab: "AI, Emerging Tech & Digital Innovation",
+      title: "AI, Emerging Tech & Digital Innovation",
       badge: "All Levels",
-      body: "Commutes, civic services, informal credit, small-business payments, local logistics. Build for the constraints a Mumbai street actually imposes — patchy connectivity, cash-first habits, and users with thirty seconds of patience.",
+      body: "Applied AI, generative AI, intelligent systems, automation and the emerging stack around them. Build agents, copilots, computer vision, data-driven tooling or any digital product where new technology does the heavy lifting — and show it working, not just demoing.",
       art: "/art/track-urban.svg",
       accent: "56,189,248",
     },
     {
       index: "02",
-      tab: "Tech for Good / Accessibility / AI-ML",
-      title: "Tech for Good, Accessibility & AI-ML",
+      tab: "Tech for Good & Social Impact",
+      title: "Tech for Good & Social Impact",
       badge: "All Levels",
-      body: "Assistive interfaces, regional-language access, public-health and education tooling, and applied ML where the model is the means rather than the demo. Judged on who it helps, not on how novel the stack is.",
+      body: "Accessibility, sustainability, public health, education and inclusive technology for communities that software usually skips. Solve a real social problem for real people — judged on who it helps, not on how novel the stack is.",
       art: "/art/track-good.svg",
       accent: "52,211,153",
     },
@@ -231,6 +254,17 @@ export const format = {
   eyebrow: "Two Rounds",
   intro:
     "Mumbai Builds runs in two rounds. Round 1 filters on thinking; Round 2 filters on shipping.",
+  /** Format banner — the 8-hour offline block is the headline detail. */
+  spotlight: {
+    label: "8-Hour Offline Hackathon",
+    title: "36-Hour Hybrid Sprint",
+    steps: [
+      "Problem statements released the previous night",
+      "36-hour hybrid challenge begins",
+      "8-hour offline hackathon in Mumbai",
+    ],
+    note: "The 36 hours are the overall hybrid challenge. The 8-hour offline hackathon is the in-person block inside it.",
+  },
   rounds: [
     {
       tag: "Round 1",
@@ -241,19 +275,20 @@ export const format = {
     },
     {
       tag: "Round 2",
-      title: "24-Hour Hybrid Sprint",
-      body: "Shortlisted teams get the final problem statement, then build for 24 hours — partly remote, concluding in person at the Grand Finale in Mumbai.",
+      title: "36-Hour Hybrid Sprint",
+      body: "Problem statements drop the previous night, kicking off a 36-hour hybrid sprint featuring an intensive 8-hour offline hackathon. Shortlisted teams work through the hybrid window and finish in person at the Grand Finale in Mumbai.",
       accent: "blue" as const,
       icon: "02",
+      badge: "8-Hour Offline Hackathon",
     },
   ],
   highlight: {
-    title: "One Grand Finale, ₹50,000 on the table",
+    title: `One Grand Finale — ${PRIZE_POOL} on the table`,
     body: "The sprint closes with live presentations and evaluation on 7 February 2027.",
     footnote: "(Round 1 is fully online — only finalists travel.)",
   },
   cta: { label: "View Round 1 Brief", href: site.briefHref },
-  note: "Tracks: Urban Innovation & Fintech · Tech for Good / Accessibility / AI-ML · Sponsor Track — full statements publish 11 October 2026.",
+  note: "Tracks: AI, Emerging Tech & Digital Innovation · Tech for Good & Social Impact · Sponsor Track — full statements publish 11 October 2026.",
 };
 
 /* ---------------------------------------------------------------- finale */
@@ -263,10 +298,9 @@ export const finale = {
   eyebrow: "Sunday, 7 February 2027",
   window: "8:00 AM – 6:00 PM",
   intro:
-    "One room, ten hours, and a working build at the end of it. Here is how the day runs.",
+    "One room, an intensive 8-hour offline hackathon, and a working build at the end of it. Here is how the day runs.",
   schedule: [
     { time: "8:00 AM", title: "Check-in", body: "ID verification, team confirmation, table allotment." },
-    { time: "8:45 AM", title: "Breakfast", body: "Eat before the clock starts. You will forget later." },
     { time: "9:30 AM", title: "Sponsor Session", body: "Partner teams walk through their APIs, credits and constraints." },
     { time: "10:30 AM", title: "Building", body: "Heads down. Mentors circulate through the floor all day." },
     { time: "1:30 PM", title: "Lunch", body: "Served on the floor so momentum survives the break." },
@@ -329,9 +363,9 @@ export const mentors = {
   blurb: "Industry practitioners on the floor, guiding student builders through the sprint",
   role: "Mentor",
   people: [
-    { name: "Urban Mobility", detail: "To be announced" },
-    { name: "Payments & Fintech", detail: "To be announced" },
     { name: "Applied AI / ML", detail: "To be announced" },
+    { name: "Generative AI", detail: "To be announced" },
+    { name: "Automation & Intelligent Systems", detail: "To be announced" },
     { name: "Accessibility", detail: "To be announced" },
     { name: "Backend & Infrastructure", detail: "To be announced" },
     { name: "Product Design", detail: "To be announced" },
@@ -342,12 +376,12 @@ export const mentors = {
 
 export const jury = {
   heading: "Meet Our Jury",
-  blurb: "Evaluating what teams actually shipped in twenty-four hours",
+  blurb: "Evaluating what teams actually shipped across the 36-hour sprint",
   role: "Jury",
   people: [
     { name: "Product & Design", detail: "To be announced" },
     { name: "AI / ML", detail: "To be announced" },
-    { name: "Fintech", detail: "To be announced" },
+    { name: "Emerging Tech", detail: "To be announced" },
     { name: "Social Impact", detail: "To be announced" },
   ],
 };
@@ -368,7 +402,7 @@ export const sponsors = {
   ],
   why: {
     title: "Why Sponsor?",
-    body: "Mumbai Builds concentrates the most motivated undergraduate builders across Mumbai, Thane, Pune and Raigad into one weekend. Sponsoring puts your brand at the ",
+    body: "Mumbai Builds concentrates the most motivated undergraduate builders across Mumbai, Thane and Raigad into one weekend. Sponsoring puts your brand at the ",
     emphasis: "centre of how they learn to ship",
     tail: ".",
   },
@@ -376,8 +410,14 @@ export const sponsors = {
     { label: "Become a Sponsor", href: "mailto:gandhipiyush07@gmail.com?subject=Mumbai%20Builds%20Sponsorship", primary: true },
     { label: "Download Deck", href: "#sponsors", primary: false },
   ],
+  /** Sponsorship desk — the only two numbers published on the site. */
+  contactsTitle: "Talk to the sponsorship desk",
+  contacts: [
+    { name: "Ashish Bansode", phone: "9969887121" },
+    { name: "Piyush Gandhi", phone: "9423194031" },
+  ],
   cards: [
-    { title: "Student Reach", body: "Engage undergraduate builders across Mumbai, Thane, Pune and Raigad." },
+    { title: "Student Reach", body: "Engage undergraduate builders across Mumbai, Thane and Raigad." },
     { title: "Brand Visibility", body: "Prominent exposure across the event, our channels and partner campuses." },
     { title: "Talent Pipeline", body: "Watch candidates build under pressure before anyone interviews them." },
     { title: "Sponsor Track", body: "Put a live brief and your own APIs directly into the competition." },
@@ -403,13 +443,20 @@ export type Person = {
   affiliation?: string;
   bio?: string;
   email?: string;
-  phone?: string;
   instagram?: string;
   linkedin?: string;
   x?: string;
   art: string;
 };
 
+/**
+ * Mumbai Builds Core — rendered as a 3-across grid, so the order below is the
+ * on-screen arrangement:
+ *   Ashish  | Piyush  | Anuj
+ *   Meeti   | Tanishq | Surabhi
+ * Phone numbers are deliberately absent here; the only numbers published on
+ * the site are the two sponsorship contacts and the footer organiser desk.
+ */
 export const organizers: { heading: string; groups: { title: string; people: Person[] }[] } = {
   heading: "ORGANIZERS",
   groups: [
@@ -417,57 +464,42 @@ export const organizers: { heading: string; groups: { title: string; people: Per
       title: "Mumbai Builds Core",
       people: [
         {
-          name: "Piyush Gandhi",
-          role: "Organizer",
-          email: "gandhipiyush07@gmail.com",
-          phone: "+91 9423194031",
-          art: "/art/avatar-01.svg",
-        },
-        {
           name: "Ashish Bansode",
           role: "Organizer",
           email: "ashishrsb@gmail.com",
-          phone: "+91 9969887121",
           art: "/art/avatar-02.svg",
+        },
+        {
+          name: "Piyush Gandhi",
+          role: "Organizer",
+          email: "gandhipiyush07@gmail.com",
+          art: "/art/avatar-01.svg",
+        },
+        {
+          name: "Anuj Desai",
+          role: "Organizer",
+          email: "Anuj.desai986@gmail.com",
+          art: "/art/avatar-05.svg",
         },
         {
           name: "Meeti Doshi",
           role: "Organizer",
           email: "meetidoshi09@gmail.com",
-          phone: "+91 9136770139",
           art: "/art/avatar-03.svg",
         },
         {
           name: "Tanishq Deshpande",
           role: "Organizer",
           email: "tanishqdeshpande123@gmail.com",
-          phone: "+91 8104626783",
           art: "/art/avatar-04.svg",
         },
         {
-          name: "Anuj Desai",
+          name: "Surabhi",
           role: "Organizer",
-          email: "Anuj.desai986@gmail.com",
-          phone: "+91 9820568227",
-          art: "/art/avatar-05.svg",
+          art: "/art/avatar-06.svg",
         },
       ],
     },
-  ],
-};
-
-export const team = {
-  heading: "Our Team",
-  blurb: "The crew behind the 2027 edition",
-  people: [
-    { name: "Operations", role: "Run of day", detail: "To be announced", art: "/art/avatar-04.svg" },
-    { name: "Technology", role: "Platform & judging", detail: "To be announced", art: "/art/avatar-05.svg" },
-    { name: "Design", role: "Brand & collateral", detail: "To be announced", art: "/art/avatar-06.svg" },
-    { name: "Campus Relations", role: "Colleges & outreach", detail: "To be announced", art: "/art/avatar-07.svg" },
-    { name: "Partnerships", role: "Sponsors & mentors", detail: "To be announced", art: "/art/avatar-08.svg" },
-    { name: "Content", role: "Comms & social", detail: "To be announced", art: "/art/avatar-09.svg" },
-    { name: "Volunteers", role: "Finale floor", detail: "To be announced", art: "/art/avatar-10.svg" },
-    { name: "Support", role: "Participant help desk", detail: "To be announced", art: "/art/avatar-11.svg" },
   ],
 };
 
@@ -477,17 +509,17 @@ export const faqs = [
   {
     question: "What is Mumbai Builds?",
     answer:
-      "Mumbai Builds is a Mumbai-wide student innovation platform that connects promising builders with industry, technology, mentors, and real-world problems. It runs as a two-round hackathon: an online qualification round, then a 24-hour hybrid sprint that concludes at the Grand Finale in Mumbai.",
+      "Mumbai Builds is a Mumbai-wide student innovation platform that connects promising builders with industry, technology, mentors, and real-world problems. It runs as a two-round hackathon: an online qualification round, then a 36-hour hybrid sprint — problem statements drop the previous night, and the sprint features an intensive 8-hour offline hackathon that concludes at the Grand Finale in Mumbai.",
   },
   {
     question: "Who can participate?",
     answer:
-      "Undergraduate students aged 18 or above who are enrolled in Mumbai, Thane, Pune or Raigad. Please carry a valid college ID and a government photo ID for verification at check-in.",
+      "Undergraduate students enrolled in Mumbai, Thane, Palghar or Raigad. Please carry a valid college ID and a government photo ID for verification at check-in.",
   },
   {
     question: "What is the team size and can I participate solo?",
     answer:
-      "Teams must have 2 to 4 members. Solo entries are not accepted — Mumbai Builds is deliberately a team event. Inter-college teams are allowed and encouraged.",
+      "Teams must have 4 members. Solo participation or teams with fewer than 4 members are not accepted — Mumbai Builds is deliberately a team event. Inter-college teams are allowed and encouraged.",
   },
   {
     question: "Is there a registration fee?",
@@ -496,22 +528,27 @@ export const faqs = [
   {
     question: "What is the event timeline?",
     answer:
-      "Registration opens 10 October 2026 and Round 1 problem statements go live 11 October 2026. The initial registration deadline is 12 January 2027, extended registration and Round 1 submissions close 17 January 2027, the final problem statement releases 6 February 2027, and the Grand Finale is 7 February 2027.",
+      "Registration opens 10 October 2026 and Round 1 problem statements go live 11 October 2026. Registrations and Round 1 submissions close 12 January 2027, the final problem statement releases 6 February 2027, and the Grand Finale is 7 February 2027.",
   },
   {
     question: "What is the competition format?",
     answer:
-      "Round 1 is an online qualification round — you pick a problem statement and submit your approach and proof of concept remotely. Round 2 is a 24-hour hybrid sprint for shortlisted teams, concluding in person at the Grand Finale.",
+      "Round 1 is an online qualification round — you pick a problem statement and submit your approach and proof of concept remotely. Round 2 is a 36-hour hybrid sprint for shortlisted teams: problem statements are released the previous night, teams work through the hybrid window, and the sprint includes an intensive 8-hour offline hackathon that concludes in person at the Grand Finale.",
+  },
+  {
+    question: "How long is the hackathon, and how much of it is offline?",
+    answer:
+      "The challenge runs for 36 hours overall. Problem statements are released online the previous night, teams start building straight away, and an intensive 8-hour offline hackathon in Mumbai forms the in-person component inside that 36-hour window. The 36 hours are the full hybrid sprint — only the 8-hour block is on site.",
   },
   {
     question: "What tracks can I build for?",
     answer:
-      "There are three tracks: Urban Innovation & Fintech; Tech for Good / Accessibility / AI-ML; and the Sponsor Track, which is a live brief contributed by a partner engineering team. Sponsor Track teams remain fully eligible for all main prizes.",
+      "There are three tracks: AI, Emerging Tech & Digital Innovation; Tech for Good & Social Impact; and the Sponsor Track, which is a live brief contributed by a partner engineering team. Sponsor Track teams remain fully eligible for all main prizes.",
   },
   {
     question: "What are the prizes and recognition?",
     answer:
-      "The prize pool is ₹50,000 — ₹30,000 for first place, ₹15,000 for second and ₹5,000 for third. Winners and standout projects are also featured across Mumbai Builds channels and shared with the partner network.",
+      `The prize pool is ${PRIZE_POOL}. The 1st, 2nd and 3rd place splits are TBD and will be announced closer to the event. Winners and standout projects are also featured across Mumbai Builds channels and shared with the partner network.`,
   },
   {
     question: "What are the key takeaways for participants?",
@@ -526,7 +563,7 @@ export const faqs = [
   {
     question: "How does team registration work?",
     answer:
-      "One member registers on behalf of the whole team and fills in every teammate's details in the form. Do not register individually if you are part of a team; one entry covers all 2 to 4 members.",
+      "One member registers on behalf of the whole team and fills in every teammate's details in the form. Do not register individually if you are part of a team; one entry covers all 4 members.",
   },
   {
     question: "Where is the Grand Finale and how are teams selected for it?",
@@ -536,12 +573,12 @@ export const faqs = [
   {
     question: "Can my team have members from different colleges?",
     answer:
-      "Yes. Inter-college teams are allowed, as long as every member is an undergraduate student aged 18+ enrolled in Mumbai, Thane, Pune or Raigad.",
+      "Yes. Inter-college teams are allowed and encouraged — every member simply needs to be an undergraduate student with a valid college ID. Register once as a team of 4, whichever colleges you come from.",
   },
   {
     question: "Is travel or accommodation covered?",
     answer:
-      "Travel and accommodation are not reimbursed. Round 1 is fully online, so only finalists need to travel. Breakfast and lunch are provided on the day of the Grand Finale.",
+      "Travel and accommodation are not reimbursed. Round 1 is fully online, so only finalists need to travel. Lunch is provided on the day of the Grand Finale.",
   },
 ];
 
@@ -549,8 +586,12 @@ export const faqs = [
 
 export const community = {
   heading: "Join Our Community",
+  logo: {
+    src: "/art/assets/mumbai_builds_logo.png",
+    alt: "Mumbai Builds",
+  },
   blurb:
-    "Connect with student builders, mentors and organisers from across Mumbai, Thane, Pune and Raigad. Get problem-statement drops, teammate hunts, workshop invites and event updates first.",
+    "Connect with student builders, mentors and organisers from across Mumbai, Thane and Raigad. Get problem-statement drops, teammate hunts, workshop invites and event updates first.",
   ctas: [
     { label: "Join the Builders Group", href: "#community" },
     { label: "Follow Mumbai Builds", href: "#community" },
@@ -584,12 +625,12 @@ export const footer = {
         [
           { label: "Piyush Gandhi", href: "mailto:gandhipiyush07@gmail.com" },
           { label: "Ashish Bansode", href: "mailto:ashishrsb@gmail.com" },
-          { label: "Meeti Doshi", href: "mailto:meetidoshi09@gmail.com" },
+          { label: "Tanishq Deshpande", href: "mailto:tanishqdeshpande123@gmail.com" },
         ],
         [
           { label: "+91 9423194031", href: "tel:+919423194031" },
           { label: "+91 9969887121", href: "tel:+919969887121" },
-          { label: "+91 9136770139", href: "tel:+919136770139" },
+          { label: "+91 8104626783", href: "tel:+918104626783" },
         ],
       ],
     },

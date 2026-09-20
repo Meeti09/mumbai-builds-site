@@ -125,6 +125,32 @@ export default function SponsorsSection() {
                 </p>
               </div>
 
+              {/* Sponsorship desk — numbers kept deliberately loud so a
+                  prospective sponsor can find them without hunting. */}
+              <div className="cta-btn relative p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-cyan-500/10 to-purple-600/5 backdrop-blur-xl border-2 border-cyan-400/30 shadow-2xl">
+                <h4 className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-cyan-300 mb-4">
+                  {sponsors.contactsTitle}
+                </h4>
+                <ul className="space-y-3">
+                  {sponsors.contacts.map((contact) => (
+                    <li
+                      key={contact.phone}
+                      className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4"
+                    >
+                      <span className="text-white font-semibold text-sm sm:text-base">
+                        {contact.name}
+                      </span>
+                      <a
+                        href={`tel:+91${contact.phone}`}
+                        className="font-mono text-lg sm:text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-400 hover:from-cyan-200 hover:to-blue-300 transition-colors"
+                      >
+                        {contact.phone}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
               <div className="flex flex-col sm:flex-row gap-4">
                 {sponsors.ctas.map((cta) =>
                   cta.primary ? (

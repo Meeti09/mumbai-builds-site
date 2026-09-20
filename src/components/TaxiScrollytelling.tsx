@@ -19,9 +19,9 @@ interface TaxiStage {
 const STAGES: TaxiStage[] = [
   {
     index: "01",
-    title: "₹50,000 UP FOR GRABS",
+    title: "₹50,000 TO ₹1 LAKH UP FOR GRABS",
     subtitle:
-      "Build. Compete. Win. A ₹50,000 prize pool, with ₹30K for the winner, ₹15K for the runner-up, and ₹5K for third place — plus trophies for the top 3 teams.",
+      "Build. Compete. Win. Cash prizes, trophies, certificates, exclusive swag, and direct access to mentors and industry professionals.",
     background: "/art/assets/gateway.png",
     backgroundLabel: "Gateway of India",
   },
@@ -49,7 +49,7 @@ const STAGES: TaxiStage[] = [
     index: "04",
     title: "GET SEEN BEYOND YOUR COLLEGE",
     subtitle:
-      "Build your network. Build your name. Connect with builders across Mumbai, Thane, Pune and the wider MMR/Pune community, demonstrate your work, and gain recognition for what you build.",
+      "Build your network. Build your name. Connect with builders across Mumbai, Thane and the wider MMR community, demonstrate your work, and gain recognition for what you build.",
     background: "/art/assets/bus_train.png",
     backgroundLabel: "Mumbai Local",
   },

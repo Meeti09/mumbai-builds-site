@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { isExternalRegistration, registerHref } from "@/content/site";
 
 const NAV_OFFSET = 64;
 
@@ -80,10 +81,14 @@ export default function Navbar() {
         </ul>
       </nav>
 
+      {/* Points at the registration platform once REGISTRATION_URL is set in
+          src/content/site.ts; until then it stays an in-page anchor. */}
       <a
         className="gn-03-cta"
-        href="#register"
-        onClick={(e) => jump(e, "#register")}
+        href={registerHref}
+        {...(isExternalRegistration
+          ? { target: "_blank", rel: "noopener noreferrer" }
+          : { onClick: (e: React.MouseEvent) => jump(e, registerHref) })}
       >
         Register Now
       </a>

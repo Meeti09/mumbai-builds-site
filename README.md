@@ -47,8 +47,7 @@ src/
     PeopleGrid.tsx       reusable grid (Mentors, Jury)
     SponsorsSection.tsx  call for sponsors
     JourneySection.tsx   infinite marquee gallery
-    OrganizersSection.tsx hover-reveal organiser cards with contacts
-    TeamSection.tsx      core team grid
+    OrganizersSection.tsx hover-reveal organiser cards (3-across core grid)
     FaqSection.tsx       accordion
     CommunitySection.tsx community CTA with parallax frames
     Footer.tsx
@@ -63,6 +62,11 @@ Everything textual is in `src/content/site.ts`. The components are
 presentational — change copy, dates, prize amounts, tracks, FAQs and contacts
 there and nothing else needs touching.
 
+**Registration link:** `REGISTRATION_URL` at the top of `src/content/site.ts`
+is an empty placeholder — no Devfolio/Unstop link exists in this repo yet. Drop
+the live URL in there and both "Register Now" CTAs (hero + navbar) point at it,
+opening in a new tab. Until then they fall back to the inert `#register` anchor.
+
 The FAQ answers were drafted from the Mumbai Builds brief (eligibility, team
 size, fees, rounds, tracks, prizes, what to bring, travel, finale selection). If
 you have final approved FAQ copy, replace the `faqs` array.
@@ -76,7 +80,8 @@ you have final approved FAQ copy, replace the `faqs` array.
 - `landmark-mumbai.svg`, `landmark-region.svg` — overview skylines
 - `train.svg` — the timeline train
 - `track-*.svg` — one artwork per track
-- `avatar-01..12.svg` — mentor / jury / organiser / team placeholders
+- `prize-emblem.svg`, `prize-beyond.svg`, `prize-record.svg` — Prize Pool panel
+- `avatar-01..12.svg` — mentor / jury / organiser placeholders
 - `gallery-01..12.svg` — marquee tiles
 - `partner-slot.svg`, `community.svg`
 

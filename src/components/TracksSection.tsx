@@ -155,6 +155,47 @@ export default function TracksSection() {
                 </p>
               </div>
 
+              {/* Format spotlight — makes the 8-hour offline block the thing
+                  you cannot miss, without implying all 36 hours are on site. */}
+              <div className="mb-8 relative z-10">
+                <div className="rounded-2xl border-2 border-cyan-400/40 bg-gradient-to-br from-cyan-500/10 via-blue-500/5 to-transparent p-5 sm:p-6 shadow-[0_0_40px_-12px_rgba(6,182,212,0.45)]">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                    <span className="inline-flex w-fit items-center gap-2 rounded-full bg-cyan-400/15 border border-cyan-300/50 px-4 py-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] text-cyan-200">
+                      ⚡ {format.spotlight.label}
+                    </span>
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-white">
+                      {format.spotlight.title}
+                    </h3>
+                  </div>
+                  <ol className="mt-4 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 sm:gap-3">
+                    {format.spotlight.steps.map((step, i) => (
+                      <li
+                        key={step}
+                        className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm"
+                      >
+                        {i > 0 && (
+                          <span aria-hidden className="hidden sm:inline text-cyan-400/70">
+                            →
+                          </span>
+                        )}
+                        <span
+                          className={`rounded-lg border px-3 py-1.5 leading-snug ${
+                            i === 2
+                              ? "border-cyan-300/50 bg-cyan-400/15 font-semibold text-cyan-100"
+                              : "border-white/10 bg-white/5 text-gray-300"
+                          }`}
+                        >
+                          {step}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="mt-4 text-xs sm:text-sm text-gray-400 leading-relaxed">
+                    {format.spotlight.note}
+                  </p>
+                </div>
+              </div>
+
               <div className="grid md:grid-cols-2 gap-4 sm:gap-6 mb-8 relative z-10">
                 {format.rounds.map((round) => (
                   <div key={round.tag} className="group relative">
@@ -182,6 +223,11 @@ export default function TracksSection() {
                         <span className="text-lg font-mono">{round.icon}</span>
                         {round.tag} — {round.title}
                       </h3>
+                      {"badge" in round && round.badge && (
+                        <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-cyan-300/50 bg-cyan-400/15 px-3 py-1 text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.1em] text-cyan-200">
+                          ⚡ {round.badge}
+                        </span>
+                      )}
                       <p className="text-gray-300 text-sm leading-relaxed">
                         {round.body}
                       </p>
@@ -196,12 +242,14 @@ export default function TracksSection() {
                   <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-yellow-400/40 rounded-tl-3xl" />
                   <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-yellow-400/40 rounded-br-3xl" />
                   <div className="relative z-10">
-                    <div className="flex items-center justify-center gap-3 mb-4">
-                      <span className="text-3xl sm:text-4xl">🏆</span>
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-yellow-300">
+                    {/* Trophies flank the headline from sm up; on phones the
+                        prize range needs the full line width instead. */}
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mb-4">
+                      <span className="text-3xl sm:text-4xl shrink-0">🏆</span>
+                      <h3 className="text-balance text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-orange-400 to-yellow-300">
                         {format.highlight.title}
                       </h3>
-                      <span className="text-3xl sm:text-4xl">🏆</span>
+                      <span className="hidden sm:inline text-4xl shrink-0">🏆</span>
                     </div>
                     <p className="text-gray-200 text-sm sm:text-base mb-2">
                       {format.highlight.body}

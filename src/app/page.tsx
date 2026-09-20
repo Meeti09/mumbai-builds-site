@@ -14,7 +14,6 @@ import PeopleGrid from "@/components/PeopleGrid";
 import SponsorsSection from "@/components/SponsorsSection";
 import JourneySection from "@/components/JourneySection";
 import OrganizersSection from "@/components/OrganizersSection";
-import TeamSection from "@/components/TeamSection";
 import FaqSection from "@/components/FaqSection";
 import CommunitySection from "@/components/CommunitySection";
 import Footer from "@/components/Footer";
@@ -46,7 +45,6 @@ export default function Home() {
         <SponsorsSection />
         <JourneySection />
         <OrganizersSection />
-        <TeamSection />
         <FaqSection />
         <CommunitySection />
         <Footer />

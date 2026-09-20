@@ -46,9 +46,10 @@ export default function OrganizersSection() {
               <h3 className="text-2xl md:text-3xl font-light text-white tracking-[0.1em] uppercase mb-8 border-b border-white/10 pb-4">
                 {group.title}
               </h3>
-              <div className="overflow-x-auto sm:overflow-visible -mx-4 px-4 sm:mx-0 sm:px-0">
+              {/* 3 across — Ashish · Piyush · Anuj / Meeti · Tanishq · Surabhi */}
+              <div>
                 <div
-                  className={`grid grid-cols-5 gap-2 sm:gap-3 md:gap-4 min-w-[620px] sm:min-w-0 transition-opacity duration-1000 ${
+                  className={`grid grid-cols-3 gap-2 sm:gap-4 md:gap-6 transition-opacity duration-1000 ${
                     visible ? "opacity-100" : "opacity-0"
                   }`}
                 >
@@ -66,10 +67,10 @@ export default function OrganizersSection() {
                     <div className="absolute inset-0 border border-white/5 opacity-40 rounded-xl z-20 pointer-events-none" />
 
                     <div className="absolute left-0 right-0 bottom-0 p-2 sm:p-3 z-30 bg-gradient-to-t from-black/95 to-transparent transition-opacity duration-300 opacity-100 group-hover:opacity-0">
-                      <div className="text-white font-semibold text-[10px] sm:text-xs md:text-sm lg:text-base leading-tight truncate whitespace-nowrap">
+                      <div className="text-white font-semibold text-[11px] sm:text-sm md:text-base lg:text-lg leading-tight">
                         {person.name}
                       </div>
-                      <div className="text-gray-400 text-[10px] sm:text-xs mt-0.5 truncate whitespace-nowrap">
+                      <div className="text-gray-400 text-[10px] sm:text-xs mt-0.5">
                         {person.role}
                       </div>
                     </div>
@@ -97,14 +98,9 @@ export default function OrganizersSection() {
                             Email
                           </a>
                         )}
-                        {person.phone && (
-                          <a
-                            href={`tel:${person.phone.replace(/\s/g, "")}`}
-                            className="text-xs bg-blue-600 px-3 py-1 rounded-full text-white hover:bg-blue-500 transition-colors"
-                          >
-                            {person.phone}
-                          </a>
-                        )}
+                        {/* No phone numbers in the core grid — the only
+                            published numbers are the sponsorship desk and the
+                            footer organiser contacts. */}
                         {person.linkedin && (
                           <a
                             href={person.linkedin}

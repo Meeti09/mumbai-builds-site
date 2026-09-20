@@ -68,6 +68,19 @@ export default function CommunitySection() {
 
       <div className="relative z-20 max-w-4xl mx-auto text-center space-y-8 sm:space-y-12">
         <div className="space-y-4 sm:space-y-6">
+          <div className="animate-reveal relative flex justify-center">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-1/2 h-[120%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(34,211,238,0.22),rgba(168,85,247,0.12),transparent)] blur-2xl"
+            />
+            <img
+              src={community.logo.src}
+              alt={community.logo.alt}
+              draggable={false}
+              loading="lazy"
+              className="relative w-full max-w-[150px] sm:max-w-[180px] md:max-w-[210px] object-contain mix-blend-screen select-none"
+            />
+          </div>
           <h2 className="animate-reveal text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-medium text-white leading-tight">
             {community.heading}
           </h2>
