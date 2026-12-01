@@ -26,7 +26,7 @@ export const isExternalRegistration = /^https?:\/\//.test(registerHref);
 /* ------------------------------------------------------------ event facts */
 
 /** Single source of truth for the headline prize figure. */
-export const PRIZE_POOL = "₹50,000 to ₹1,00,000";
+export const PRIZE_POOL = "Up to ₹50,000";
 
 /**
  * Entry fee — single source of truth.
@@ -47,7 +47,7 @@ export const site = {
   name: "Mumbai Builds",
   tagline: "Build What Matters",
   description:
-    "A Mumbai-wide student innovation platform connecting promising builders with industry, technology, mentors, and real-world problems.",
+    "A two-month hackathon connecting builders with industry, technology, mentors, and real-world problems, culminating in a 36-hour hybrid final round.",
   registerHref,
   briefHref: "#tracks",
   year: 2026,
@@ -72,26 +72,25 @@ export const hero = {
   blurb: site.description,
   primaryCta: { label: "Register Now", href: site.registerHref },
   secondaryCta: { label: "Round 1 Brief", href: site.briefHref },
-  note: "Note: problem statements drop the previous night, kicking off a 36-hour hybrid hackathon featuring an intensive 8-hour offline hackathon in Mumbai. Round 1 is free to enter.",
+  note: "Mumbai Builds is a two-month hackathon. The final round is a 36-hour hybrid hackathon, including an intensive 8-hour offline block in Mumbai. Round 1 is free to enter.",
 };
 
-/* ------------------------------------------- 36-hour format (above fold) */
+/* --------------------------------------- two-month format (above fold) */
 
 /**
  * Rendered by `FormatHighlight` immediately under the hero so the structure is
  * one of the first things a participant reads.
  *
- * ⚠️ The 36 hours are the OVERALL HYBRID challenge; the 8-hour offline
- * hackathon is the in-person block *inside* that window. Never phrase this as
- * a "36-hour offline hackathon".
+ * The event runs for two months; its final round is a 36-hour hybrid challenge.
+ * The 8-hour offline hackathon is the in-person block inside that window.
  */
 export const hackathonFormat = {
   id: "format",
   eyebrow: "Read this first",
-  heading: "36-Hour Hybrid Hackathon",
+  heading: "Two-Month Hackathon",
   blurb:
-    "Thirty-six hours is the overall hybrid challenge. Inside that window sits one intensive 8-hour offline hackathon in Mumbai — the rest of the time you build wherever you are.",
-  flowLabel: "The 36 hours are structured as follows",
+    "Mumbai Builds runs for two months, from registration through the Grand Finale. The final round is a 36-hour hybrid hackathon, including an intensive 8-hour offline block in Mumbai.",
+  flowLabel: "The final round's 36 hours are structured as follows",
   flow: [
     {
       step: "01",
@@ -105,7 +104,7 @@ export const hackathonFormat = {
     },
     {
       step: "03",
-      title: "36-Hour Hybrid Challenge",
+      title: "36-Hour Hybrid Final Round",
       body: "The full sprint window — build remotely, iterate, and keep shipping.",
       emphasis: true,
     },
@@ -117,7 +116,7 @@ export const hackathonFormat = {
     },
   ],
   clarifier:
-    "This is not a 36-hour offline hackathon. 36 hours = the overall hybrid challenge · 8 hours = the offline hackathon component inside it.",
+    "The final round is 36 hours in a hybrid format. The in-person hackathon block in Mumbai lasts 8 hours.",
   fee: {
     label: "Entry Fee",
     rounds: [
@@ -148,7 +147,7 @@ export const overview = {
   headingMiddle: "in collaboration with",
   headingBottom: "Industry, Campuses & Mentors",
   blurb:
-    "Mumbai Builds brings colleges, working engineers, and partner technology teams into one room so student builders ship against problems that people actually have.",
+    "Mumbai Builds brings colleges, working engineers, and partner technology teams together so builders can ship solutions to real-world problems.",
   landmarks: [
     { label: "Mumbai", src: "/art/landmark-mumbai.svg", alt: "Abstract Mumbai skyline artwork" },
     { label: "MMR Region", src: "/art/landmark-region.svg", alt: "Abstract regional skyline artwork" },
@@ -169,12 +168,12 @@ export const eligibilityPanel = {
   badge: "Who Can Build",
   heading: "Eligibility",
   blurb:
-    "Mumbai Builds is open to undergraduate students across the region. Bring a team, bring a laptop, and bring something you actually want to fix. Round 1 is free to enter; teams selected for Round 2 are charged an entry fee, announced with the shortlist.",
+    "Mumbai Builds is open to builders across the region. Bring a team, bring a laptop, and bring something you actually want to fix. Round 1 is free to enter; teams selected for Round 2 are charged an entry fee, announced with the shortlist.",
   cta: { label: "Read the rulebook", href: "#faq" },
   art: { src: "/art/assets/eligibility.png", alt: "Neon graduation cap representing student eligibility" },
   artWidthClass: "max-w-[320px] sm:max-w-[400px] md:max-w-[440px]",
   stats: [
-    { value: "UG", label: "Students Only" },
+    { value: "Open To All", label: "Anyone can participate" },
     { value: "4", label: "Team Size" },
     { value: "2", label: "Rounds" },
     // Round-1-only on purpose: Round 2 carries a fee whose amount is still TBD,
@@ -195,7 +194,7 @@ export const eligibilityPanel = {
     },
     {
       title: "Where You Study",
-      body: "Open to undergraduate students enrolled in Mumbai, Thane, Palghar and Raigad. One valid college ID per participant at check-in.",
+      body: "Open to participants across Mumbai, Thane, Palghar and Raigad. Please carry a valid  ID for check-in.",
       pill: "Mumbai · Thane · Palghar · Raigad",
       tone: "cyan" as const,
       art: "/art/assets/where-you-study.webp",
@@ -247,18 +246,18 @@ export const prizePanel = {
 
 export const timeline = {
   heading: "Mumbai Builds Express",
-  subheading: "Your journey from problem statement to prototype",
+  subheading: "Your two-month journey from problem statement to prototype",
   stops: [
     {
       title: "Registration Opens",
-      date: "10 October 2026",
+      date: "5 December 2026",
       description: "Form your team & register",
       stationMarathi: "नोंदणी सुरू",
       station: "Registrations Open",
     },
     {
       title: "Round 1 Problem Statements",
-      date: "11 October 2026",
+      date: "8 December 2026",
       description: "Statements go live online",
       stationMarathi: "समस्या विधाने जाहीर",
       station: "Problem Statements Live",
@@ -327,18 +326,18 @@ export const format = {
   heading: "Competition Format",
   eyebrow: "Two Rounds",
   intro:
-    "Mumbai Builds runs in two rounds. Round 1 filters on thinking and is free to enter; Round 2 filters on shipping and carries an entry fee for the teams that are selected.",
+    "Mumbai Builds is a two-month hackathon across two rounds. Round 1 filters on thinking and is free to enter; the 36-hour hybrid final round filters on shipping and carries an entry fee for selected teams.",
   /** Format banner — the 8-hour offline block is the headline detail. */
   spotlight: {
     label: "8-Hour Offline Hackathon",
-    title: "36-Hour Hybrid Hackathon",
+    title: "36-Hour Hybrid Final Round",
     steps: [
       "Problem statements released the previous night",
       "Participants start working on their solutions",
-      "36-hour hybrid challenge runs",
+      "36-hour hybrid final round runs",
       "8-hour offline hackathon in Mumbai",
     ],
-    note: "The 36 hours are the overall hybrid challenge. The 8-hour offline hackathon is the in-person block inside it — this is not a 36-hour offline hackathon.",
+    note: "The final round is a 36-hour hybrid challenge. The 8-hour offline hackathon is its in-person block in Mumbai.",
   },
   rounds: [
     {
@@ -351,8 +350,8 @@ export const format = {
     },
     {
       tag: "Round 2",
-      title: "36-Hour Hybrid Hackathon",
-      body: "Problem statements drop the previous night, kicking off a 36-hour hybrid challenge featuring an intensive 8-hour offline hackathon. Shortlisted teams work through the hybrid window and finish in person at the Grand Finale in Mumbai.",
+      title: "36-Hour Hybrid Final Round",
+      body: "Problem statements drop the previous night, kicking off a 36-hour hybrid final round featuring an intensive 8-hour offline hackathon. Shortlisted teams work through the hybrid window and finish in person at the Grand Finale in Mumbai.",
       accent: "blue" as const,
       icon: "02",
       badge: "8-Hour Offline Hackathon",
@@ -365,7 +364,7 @@ export const format = {
     footnote: `(Round 1 is fully online and free — only finalists travel. ${ENTRY_FEE.round2Note})`,
   },
   cta: { label: "View Round 1 Brief", href: site.briefHref },
-  note: "Tracks: AI, Emerging Tech & Digital Innovation · Tech for Good & Social Impact · Sponsor Track — full statements publish 11 October 2026.",
+  note: "Tracks: AI, Emerging Tech & Digital Innovation · Tech for Good & Social Impact · Sponsor Track — full statements publish 8 December 2026.",
 };
 
 /* ---------------------------------------------------------------- finale */
@@ -469,7 +468,7 @@ export const sponsors = {
   badge: "Exclusive Opportunity",
   heading: "Call for Sponsors",
   blurbParts: [
-    "Put your platform in front of the region's undergraduate builders and gain ",
+    "Put your platform in front of the region's builders and gain ",
     "direct student reach",
     ", ",
     "early talent access",
@@ -479,7 +478,7 @@ export const sponsors = {
   ],
   why: {
     title: "Why Sponsor?",
-    body: "Mumbai Builds concentrates the most motivated undergraduate builders across Mumbai, Thane and Raigad into one weekend. Sponsoring puts your brand at the ",
+    body: "Mumbai Builds brings motivated builders across Mumbai, Thane and Raigad together. Sponsoring puts your brand at the ",
     emphasis: "centre of how they learn to ship",
     tail: ".",
   },
@@ -494,7 +493,7 @@ export const sponsors = {
     { name: "Piyush Gandhi", phone: "9423194031" },
   ],
   cards: [
-    { title: "Student Reach", body: "Engage undergraduate builders across Mumbai, Thane and Raigad." },
+    { title: "Builder Reach", body: "Engage builders across Mumbai, Thane and Raigad." },
     { title: "Brand Visibility", body: "Prominent exposure across the event, our channels and partner campuses." },
     { title: "Talent Pipeline", body: "Watch candidates build under pressure before anyone interviews them." },
     { title: "Sponsor Track", body: "Put a live brief and your own APIs directly into the competition." },
@@ -590,12 +589,12 @@ export const faqs = [
   {
     question: "What is Mumbai Builds?",
     answer:
-      "Mumbai Builds is a Mumbai-wide student innovation platform that connects promising builders with industry, technology, mentors, and real-world problems. It runs as a two-round hackathon: an online qualification round, then a 36-hour hybrid hackathon — problem statements drop the previous night, and the sprint features an intensive 8-hour offline hackathon that concludes at the Grand Finale in Mumbai.",
+      "Mumbai Builds is a two-month hackathon connecting builders with industry, technology, mentors, and real-world problems. It has an online qualification round followed by a 36-hour hybrid final round, including an intensive 8-hour offline hackathon in Mumbai.",
   },
   {
     question: "Who can participate?",
     answer:
-      "Undergraduate students enrolled in Mumbai, Thane, Palghar or Raigad. Please carry a valid college ID and a government photo ID for verification at check-in.",
+      "Builders from Mumbai, Thane, Palghar or Raigad can participate. Please carry a valid government photo ID for verification at check-in.",
   },
   {
     question: "What is the team size and can I participate solo?",
@@ -609,7 +608,7 @@ export const faqs = [
   {
     question: "What is the event timeline?",
     answer:
-      "Registration opens 10 October 2026 and Round 1 problem statements go live 11 October 2026. Registrations and Round 1 submissions close 12 January 2027, the final problem statement releases 6 February 2027, and the Grand Finale is 7 February 2027.",
+      "Registration opens 5 December 2026 and Round 1 problem statements go live 8 December 2026. Registrations and Round 1 submissions close 12 January 2027, the final problem statement releases 6 February 2027, and the Grand Finale is 7 February 2027.",
   },
   {
     question: "What is the competition format?",
@@ -619,7 +618,7 @@ export const faqs = [
   {
     question: "How long is the hackathon, and how much of it is offline?",
     answer:
-      "The challenge runs for 36 hours overall and is hybrid, not offline. Problem statements are released online the previous night, teams start building straight away, and an intensive 8-hour offline hackathon in Mumbai forms the in-person component inside that 36-hour window. The 36 hours are the full hybrid challenge — only the 8-hour block is on site.",
+      "Mumbai Builds runs for two months. The final round is a 36-hour hybrid hackathon: teams build remotely, with an intensive 8-hour offline hackathon in Mumbai as the in-person component.",
   },
   {
     question: "What tracks can I build for?",
@@ -639,7 +638,7 @@ export const faqs = [
   {
     question: "What should I bring to the Grand Finale?",
     answer:
-      "A laptop is compulsory — bring your own device fully charged, plus your charger and any hardware you need. Carry your college ID and government ID. The organisers are not responsible for lost belongings.",
+      "A laptop is compulsory — bring your own device fully charged, plus your charger and any hardware you need. Carry a valid government photo ID. The organisers are not responsible for lost belongings.",
   },
   {
     question: "How does team registration work?",
@@ -654,7 +653,7 @@ export const faqs = [
   {
     question: "Can my team have members from different colleges?",
     answer:
-      "Yes. Inter-college teams are allowed and encouraged — every member simply needs to be an undergraduate student with a valid college ID. Register once as a team of 4, whichever colleges you come from.",
+      "Yes. Teams can include members from different colleges. Register once as a team of 4, whichever colleges you come from.",
   },
   {
     question: "Is travel or accommodation covered?",

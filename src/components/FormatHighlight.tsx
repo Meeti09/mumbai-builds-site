@@ -11,12 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
  * Sits directly under the hero so the hybrid structure is one of the first
  * things a participant reads.
  *
- * The whole point of this band is the distinction the rest of the site has to
- * keep: 36 hours is the OVERALL hybrid challenge, and the 8-hour offline
- * hackathon is the in-person block inside it. The flow row reads
- * Previous Night → PS Released → 36-Hour Hybrid Challenge → 8-Hour Offline
- * Hackathon, with the last two cards carrying the accent so neither reads as
- * "36 hours, all on site".
+ * The event runs for two months; its final round is a 36-hour hybrid challenge.
+ * The 8-hour offline hackathon is the in-person block inside that final round.
  */
 export default function FormatHighlight() {
   const section = useRef<HTMLElement>(null);

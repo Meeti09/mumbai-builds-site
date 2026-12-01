@@ -19,7 +19,7 @@ interface TaxiStage {
 const STAGES: TaxiStage[] = [
   {
     index: "01",
-    title: "₹50,000 TO ₹1 LAKH UP FOR GRABS",
+    title: "UP TO ₹50,000 IN PRIZES",
     subtitle:
       "Build. Compete. Win. Cash prizes, trophies, certificates, exclusive swag, and direct access to mentors and industry professionals.",
     background: "/art/assets/gateway.png",
