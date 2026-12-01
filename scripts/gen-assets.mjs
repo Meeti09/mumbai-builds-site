@@ -2,7 +2,7 @@
  * Generates every image asset the site needs as original SVG art.
  * Run with: node scripts/gen-assets.mjs
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -248,6 +248,10 @@ write(
     <text x="220" y="356" text-anchor="middle" fill="#fde68a" font-family="system-ui,sans-serif" font-size="27" font-weight="700" letter-spacing=".5">₹50,000 to ₹1,00,000</text>
     <text x="220" y="398" text-anchor="middle" fill="#9aa0a6" font-family="system-ui,sans-serif" font-size="15" letter-spacing="3.2">TOTAL PRIZE POOL</text>
   </svg>`
+);
+copyFileSync(
+  join(root, "public", "art", "assets", "prize-emblem.svg"),
+  join(out, "prize-emblem.svg")
 );
 
 /* The two Prize Pool card thumbnails ("Beyond the Cash" and "On the
